@@ -1,0 +1,163 @@
+# 🚀 Dashboard Inventario Fullstack
+
+## 📋 Descripción del Proyecto
+
+Aplicación fullstack para la gestión de inventario y usuarios en una tienda, desarrollada con Node.js, Express, TypeScript, MongoDB (Mongoose) en el backend y React + Material UI en el frontend. Incluye autenticación, roles, dashboard gerencial, métricas clave y administración de productos y usuarios.
+
+---
+
+## ✨ Funcionalidades Implementadas
+
+### 🔐 Sistema de Autenticación y Roles
+- Registro y login de usuarios con contraseñas encriptadas (bcrypt)
+- Gestión de sesiones seguras mediante JWT
+- Roles: ADMIN y USER, con permisos diferenciados
+- Activación/inactivación de usuarios
+
+### 🛠️ Sistema CRUD
+- CRUD completo de productos y usuarios
+- Búsqueda, filtrado y paginación en productos y usuarios
+- Edición y eliminación lógica (soft delete) de productos y usuarios
+- Validación robusta de datos
+
+### 📊 Dashboard Gerencial
+- KPIs: total de productos, valor total de inventario, categoría líder
+- Gráficos de distribución de categorías y top productos más caros
+- Tabla de actividad reciente (últimos productos creados)
+- Tabla principal de inventario con paginación y filtros
+
+### 🏗️ Arquitectura Técnica
+- Backend modular: Express, TypeScript, Mongoose, middlewares, controladores y servicios
+- Frontend moderno: React, Hooks, Material UI, React Router, Axios, Recharts, React Hook Form, Dayjs, decimal.js
+- API RESTful con manejo de errores centralizado y respuestas JSON
+- Seguridad y validación en backend y frontend
+
+---
+
+## 🔧 Stack Técnico
+
+| Tecnología      | Versión/Recomendado | Propósito                        |
+|-----------------|--------------------|----------------------------------|
+| Node.js         | 18+                | Backend runtime                  |
+| TypeScript      | 5+                 | Tipado estático                  |
+| Express         | 4+                 | Framework backend                |
+| MongoDB         | 4+                 | Base de datos NoSQL              |
+| Mongoose        | 7+                 | ODM para MongoDB                 |
+| React           | 18+                | Frontend SPA                     |
+| Material UI     | 5+                 | UI Framework                     |
+| Axios           | Última             | Cliente HTTP                     |
+| Recharts        | Última             | Gráficos y visualización         |
+| React Hook Form | Última             | Formularios                      |
+| Dayjs           | Última             | Manejo de fechas                 |
+| decimal.js      | Última             | Precisión en cálculos monetarios |
+
+---
+
+## 📁 Estructura del Proyecto
+
+dashboard-inventario-fullstack/
+├── backend/
+│   ├── config/           # Configuración y conexión a MongoDB
+│   ├── controllers/      # Lógica de negocio (productos, usuarios, auth)
+│   ├── middlewares/      # Middlewares (auth, roles, errores)
+│   ├── models/           # Modelos Mongoose
+│   ├── routes/           # Rutas Express
+│   ├── services/         # Servicios auxiliares
+│   ├── index.ts          # Entry point backend
+│   └── .env.example      # Variables de entorno ejemplo
+├── frontend/
+│   ├── public/           # Archivos públicos
+│   └── src/
+│       ├── components/   # Componentes reutilizables
+│       ├── views/        # Vistas principales (Dashboard, Inventario, Usuarios)
+│       ├── api/          # Lógica de consumo de API
+│       ├── hooks/        # Custom hooks
+│       ├── utils/        # Utilidades
+│       └── App.tsx       # Entry point frontend
+├── .gitignore
+└── README.md
+
+---
+
+## 🔐 Seguridad Implementada
+
+- Contraseñas encriptadas con bcrypt
+- Autenticación JWT
+- Validación de datos en backend y frontend
+- Roles y permisos (ADMIN, USER)
+- Manejo de errores centralizado
+
+---
+
+## 🚀 Funcionalidades por Implementar
+
+- Pruebas automatizadas (unitarias/integración)
+- Mejoras en reportes y métricas
+- Notificaciones en tiempo real
+- Integración de despliegue continuo
+
+---
+
+## 💻 Instalación y Configuración
+
+### Prerequisitos
+- Node.js 18+
+- MongoDB local o en contenedor
+- Git
+
+### Pasos de Instalación
+
+1. Clona el repositorio:
+   ```bash
+   git clone https://github.com/eliancasallas07/dashboard-inventario-fullstack.git
+   cd dashboard-inventario-fullstack
+   ```
+
+2. Configura variables de entorno:
+   - Copia `.env.example` a `.env` en backend y ajusta los valores.
+
+3. Instala dependencias:
+   - Backend:
+     ```bash
+     cd backend
+     npm install
+     ```
+   - Frontend:
+     ```bash
+     cd ../frontend
+     npm install
+     ```
+
+4. Levanta MongoDB (local o Docker):
+   ```bash
+   docker run -d -p 27017:27017 --name mongo-inventario mongo
+   ```
+
+5. Ejecuta el backend:
+   ```bash
+   cd backend
+   npm run dev
+   ```
+
+6. Ejecuta el frontend:
+   ```bash
+   cd ../frontend
+   npm start
+   ```
+
+---
+
+## 🧪 Testing
+
+- Pruebas manuales con Postman (colección incluida en /postman)
+- Validación de flujos de autenticación, CRUD y dashboard
+
+---
+
+## 📝 Notas de Desarrollo
+
+Proyecto realizado siguiendo buenas prácticas de arquitectura, seguridad y experiencia de usuario, ideal para portafolio profesional y pruebas técnicas.
+
+Desarrollado con ❤️ usando Node.js, TypeScript, MongoDB y React.
+
+---
