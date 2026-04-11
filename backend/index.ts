@@ -4,6 +4,7 @@ import dotenv from 'dotenv';
 import productRoutes from './routes/product.routes'; 
 import userRoutes from "./routes/user.routes";
 import categoryRoutes from "./routes/category.routes";
+import { connectDB } from "./config/db";
 
 dotenv.config();
 
@@ -21,6 +22,8 @@ app.use("/api/category", categoryRoutes);
 app.get('/', (_req, res) => {
   res.send('API Dashboard Inventario funcionando');
 });
+
+connectDB();
 
 app.listen(PORT, () => {
   console.log(`Servidor escuchando en puerto ${PORT}`);
