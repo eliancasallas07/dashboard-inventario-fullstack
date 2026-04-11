@@ -2,7 +2,11 @@ import type { Request, Response, NextFunction } from "express";
 import { User } from "../models/user.model";
 
 /*Funcion para listar los usuarios*/
-export const getUsers = async (_req: Request, res: Response, next: NextFunction) => {
+export const getUsers = async (
+  _req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
   try {
     const users = await User.find({ status: "active" }).select("-password");
     res.json(users);
@@ -12,7 +16,11 @@ export const getUsers = async (_req: Request, res: Response, next: NextFunction)
 };
 
 /*Funcion para  buscar usuario por id*/
-export const getUserById = async (req: Request, res: Response, next: NextFunction) => {
+export const getUserById = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
   try {
     const { id } = req.params;
     const user = await User.findById(id).select("-password");
@@ -26,7 +34,11 @@ export const getUserById = async (req: Request, res: Response, next: NextFunctio
 };
 
 /*Funcion para crear usuario*/
-export const createUser = async (req: Request, res: Response, next: NextFunction) => {
+export const createUser = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
   try {
     const { name, email, password, role } = req.body;
     if (!name || !email || !password) {
@@ -45,11 +57,18 @@ export const createUser = async (req: Request, res: Response, next: NextFunction
 };
 
 /*Funcion para actualizar usuario*/
-export const updateUser = async (req: Request, res: Response, next: NextFunction) => {
+export const updateUser = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
   try {
     const { id } = req.params;
     const updates = req.body;
-    const user = await User.findByIdAndUpdate(id, updates, { new: true, runValidators: true }).select("-password");
+    const user = await User.findByIdAndUpdate(id, updates, {
+      new: true,
+      runValidators: true,
+    }).select("-password");
     if (!user) {
       return res.status(404).json({ message: "Usuario no encontrado" });
     }
@@ -60,10 +79,18 @@ export const updateUser = async (req: Request, res: Response, next: NextFunction
 };
 
 /*Funcion para eliminar usuario*/
-export const deleteUser = async (req: Request, res: Response, next: NextFunction) => {
+export const deleteUser = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
   try {
     const { id } = req.params;
-    const user = await User.findByIdAndUpdate(id, { status: "inactive" }, { new: true });
+    const user = await User.findByIdAndUpdate(
+      id,
+      { status: "inactive" },
+      { new: true },
+    );
     if (!user) {
       return res.status(404).json({ message: "Usuario no encontrado" });
     }

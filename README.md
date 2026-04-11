@@ -98,6 +98,78 @@ dashboard-inventario-fullstack/
 
 ---
 
+## 📦 Ejemplos de Payloads para la API
+
+### Registro de usuario (ADMIN o USER)
+**POST** `/api/auth/register`
+```json
+{
+  "name": "Admin Demo",
+  "email": "admin@demo.com",
+  "password": "admin123",
+  "role": "ADMIN"
+}
+```
+
+### Login
+**POST** `/api/auth/login`
+```json
+{
+  "email": "admin@demo.com",
+  "password": "admin123"
+}
+```
+
+### Crear producto
+**POST** `/api/productos`
+```json
+{
+  "title": "Producto de prueba",
+  "description": "Descripción del producto",
+  "price": 100,
+  "category": "Electrónica",
+  "images": ["https://via.placeholder.com/150"],
+  "stock": 10
+}
+```
+
+### Actualizar producto
+**PUT** `/api/productos/:id`
+```json
+{
+  "title": "Producto actualizado",
+  "description": "Nueva descripción",
+  "price": 120,
+  "category": "Electrodomésticos",
+  "images": ["https://via.placeholder.com/150"],
+  "stock": 8
+}
+```
+
+### Crear usuario (ADMIN)
+**POST** `/api/usuarios`
+```json
+{
+  "name": "Nuevo Usuario",
+  "email": "nuevo@demo.com",
+  "password": "user123",
+  "role": "USER"
+}
+```
+
+---
+
+## Pruebas con Postman
+
+1. Abre Postman y ve a "Importar".
+2. Selecciona el archivo ubicado en `postman/dashboard-inventario-api.postman_collection.json`.
+3. Crea un entorno en Postman con la variable:
+   - `base_url`: URL base de tu API (por ejemplo, `http://localhost:3000`)
+4. Selecciona el entorno antes de ejecutar las requests.
+5. Ejecuta las peticiones incluidas para probar los endpoints principales.
+
+
+
 ## 💻 Instalación y Configuración
 
 ### Prerequisitos

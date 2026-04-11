@@ -2,7 +2,11 @@ import type { Request, Response, NextFunction } from "express";
 import { Category } from "../models/category.model";
 
 /*Funcion para listar categoria*/
-export const getCategories = async (_req: Request, res: Response, next: NextFunction) => {
+export const getCategories = async (
+  _req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
   try {
     const categories = await Category.find({ status: "active" });
     res.json(categories);
@@ -12,7 +16,11 @@ export const getCategories = async (_req: Request, res: Response, next: NextFunc
 };
 
 /*Funcion categoría por ID */
-export const getCategoryById = async (req: Request, res: Response, next: NextFunction) => {
+export const getCategoryById = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
   try {
     const { id } = req.params;
     const category = await Category.findById(id);
@@ -26,7 +34,11 @@ export const getCategoryById = async (req: Request, res: Response, next: NextFun
 };
 
 /*Funcion crear categoría*/
-export const createCategory = async (req: Request, res: Response, next: NextFunction) => {
+export const createCategory = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
   try {
     const { name, description } = req.body;
     if (!name) {
@@ -45,11 +57,18 @@ export const createCategory = async (req: Request, res: Response, next: NextFunc
 };
 
 /*Funcion actualizar categoría */
-export const updateCategory = async (req: Request, res: Response, next: NextFunction) => {
+export const updateCategory = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
   try {
     const { id } = req.params;
     const updates = req.body;
-    const category = await Category.findByIdAndUpdate(id, updates, { new: true, runValidators: true });
+    const category = await Category.findByIdAndUpdate(id, updates, {
+      new: true,
+      runValidators: true,
+    });
     if (!category) {
       return res.status(404).json({ message: "Categoría no encontrada" });
     }
@@ -60,10 +79,18 @@ export const updateCategory = async (req: Request, res: Response, next: NextFunc
 };
 
 /*Funcion elimianr categoría*/
-export const deleteCategory = async (req: Request, res: Response, next: NextFunction) => {
+export const deleteCategory = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
   try {
     const { id } = req.params;
-    const category = await Category.findByIdAndUpdate(id, { status: "inactive" }, { new: true });
+    const category = await Category.findByIdAndUpdate(
+      id,
+      { status: "inactive" },
+      { new: true },
+    );
     if (!category) {
       return res.status(404).json({ message: "Categoría no encontrada" });
     }
