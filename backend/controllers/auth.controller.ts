@@ -5,7 +5,7 @@ import { User } from "../models/user.model";
 
 const JWT_SECRET = process.env.JWT_SECRET || "supersecreto";
 
-// Registro de usuario
+// Registra un usuario nuevo validando campos, correo unico y hash de password.
 export const register = async (
   req: Request,
   res: Response,
@@ -29,7 +29,7 @@ export const register = async (
   }
 };
 
-// Login de usuario
+// Inicia sesion validando credenciales y responde token + perfil basico.
 export const login = async (
   req: Request,
   res: Response,
@@ -48,6 +48,7 @@ export const login = async (
     if (!valid) {
       return res.status(401).json({ message: "Credenciales inválidas" });
     }
+    // Token de sesion con expiracion para proteger rutas privadas.
     const token = jwt.sign({ userId: user._id, role: user.role }, JWT_SECRET, {
       expiresIn: "8h",
     });

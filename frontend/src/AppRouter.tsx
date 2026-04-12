@@ -11,6 +11,7 @@ import ProductosView from "./views/ProductosView";
 import UsuariosView from "./views/UsuariosView";
 import ProtectedRoute from "./components/ProtectedRoute";
 
+// Define rutas publicas y privadas, incluyendo control por rol para /usuarios.
 const AppRouter: React.FC = () => (
   <Router>
     <Routes>

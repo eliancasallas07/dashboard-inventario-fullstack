@@ -1,7 +1,7 @@
 import type { Request, Response, NextFunction } from "express";
 import { Category } from "../models/category.model";
 
-/*Funcion para listar categoria*/
+// Lista categorias activas para evitar mostrar registros inactivos.
 export const getCategories = async (
   _req: Request,
   res: Response,
@@ -15,7 +15,7 @@ export const getCategories = async (
   }
 };
 
-/*Funcion categoría por ID */
+// Obtiene una categoria por id validando que siga activa.
 export const getCategoryById = async (
   req: Request,
   res: Response,
@@ -33,7 +33,7 @@ export const getCategoryById = async (
   }
 };
 
-/*Funcion crear categoría*/
+// Crea una categoria nueva evitando duplicados por nombre.
 export const createCategory = async (
   req: Request,
   res: Response,
@@ -56,7 +56,7 @@ export const createCategory = async (
   }
 };
 
-/*Funcion actualizar categoría */
+// Actualiza una categoria existente y conserva validaciones del esquema.
 export const updateCategory = async (
   req: Request,
   res: Response,
@@ -78,7 +78,7 @@ export const updateCategory = async (
   }
 };
 
-/*Funcion elimianr categoría*/
+// Elimina logicamente una categoria marcandola como inactiva.
 export const deleteCategory = async (
   req: Request,
   res: Response,

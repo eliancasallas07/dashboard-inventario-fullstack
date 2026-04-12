@@ -59,6 +59,7 @@ const initialForm: ProductForm = {
 };
 
 const ProductosView: React.FC = () => {
+  // Estado principal de listado y filtros.
   const [products, setProducts] = useState<Product[]>([]);
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(0);
@@ -69,17 +70,20 @@ const ProductosView: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  // Estado del modal de creacion.
   const [openCreate, setOpenCreate] = useState(false);
   const [createForm, setCreateForm] = useState<ProductForm>(initialForm);
   const [createError, setCreateError] = useState("");
   const [submittingCreate, setSubmittingCreate] = useState(false);
 
+  // Estado del modal de edicion.
   const [openEdit, setOpenEdit] = useState(false);
   const [editingProductId, setEditingProductId] = useState("");
   const [editForm, setEditForm] = useState<ProductForm>(initialForm);
   const [editError, setEditError] = useState("");
   const [submittingEdit, setSubmittingEdit] = useState(false);
 
+  // Estado del modal de eliminacion.
   const [openDelete, setOpenDelete] = useState(false);
   const [deletingProductId, setDeletingProductId] = useState("");
   const [deletingProductTitle, setDeletingProductTitle] = useState("");
@@ -88,6 +92,7 @@ const ProductosView: React.FC = () => {
 
   const [successMsg, setSuccessMsg] = useState("");
 
+  // Consulta paginada con filtros y token de sesion.
   const fetchProducts = useCallback(async () => {
     try {
       setLoading(true);
@@ -118,6 +123,7 @@ const ProductosView: React.FC = () => {
     fetchProducts();
   }, [fetchProducts]);
 
+  // Reutiliza la misma logica de cambio para formularios de crear y editar.
   const handleInput =
     (mode: "create" | "edit", field: keyof ProductForm) =>
     (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -169,6 +175,7 @@ const ProductosView: React.FC = () => {
     };
   };
 
+  // Flujo de alta: valida, crea y refresca la tabla.
   const handleCreateProduct = async () => {
     setCreateError("");
     setSuccessMsg("");
@@ -217,6 +224,7 @@ const ProductosView: React.FC = () => {
     setOpenEdit(true);
   };
 
+  // Flujo de edicion: valida, actualiza y vuelve a consultar.
   const handleEditProduct = async () => {
     setEditError("");
     setSuccessMsg("");
@@ -262,6 +270,7 @@ const ProductosView: React.FC = () => {
     setOpenDelete(true);
   };
 
+  // Flujo de eliminacion logica con recarga condicional de pagina.
   const handleDeleteProduct = async () => {
     setDeleteError("");
     setSuccessMsg("");

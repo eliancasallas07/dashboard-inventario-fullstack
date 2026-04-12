@@ -1,7 +1,7 @@
 import type { Request, Response, NextFunction } from "express";
 import { Product } from "../models/product.model";
 
-/*Funcion para listar los productos con paginacion, busqueda y filtros*/
+// Lista productos activos con paginacion, busqueda por titulo y filtro por fecha.
 
 export const getProducts = async (
   req: Request,
@@ -17,6 +17,7 @@ export const getProducts = async (
       endDate,
     } = req.query;
 
+    // Construye el filtro dinamico segun los parametros opcionales recibidos.
     const query: any = { status: { $ne: "inactive" } };
 
     if (search) {
@@ -42,7 +43,7 @@ export const getProducts = async (
   }
 };
 
-/*Funcion para  buscar producto por id*/
+// Obtiene un producto por id siempre que no este inactivo.
 
 export const getProductById = async (
   req: Request,
@@ -63,7 +64,7 @@ export const getProductById = async (
   }
 };
 
-/*Funcion para crear productos*/
+// Crea un producto validando los campos minimos requeridos.
 
 export const createProduct = async (
   req: Request,
@@ -104,7 +105,7 @@ export const createProduct = async (
   }
 };
 
-/*Funcion para actulizar productos*/
+// Actualiza un producto y mantiene las validaciones del modelo.
 
 export const updateProduct = async (
   req: Request,
@@ -130,7 +131,7 @@ export const updateProduct = async (
   }
 };
 
-/*Funcion para eliminar productos*/
+// Elimina logicamente un producto cambiando su estado a inactive.
 
 export const deleteProduct = async (
   req: Request,

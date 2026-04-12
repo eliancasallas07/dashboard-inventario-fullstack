@@ -18,12 +18,14 @@ const drawerWidth = 220;
 const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const navigate = useNavigate();
 
+  // Cierra sesion de la pestaña actual y redirige al login.
   const handleLogout = () => {
     sessionStorage.removeItem("token");
     sessionStorage.removeItem("user");
     navigate("/login");
   };
 
+  // Determina si el menu debe mostrar opciones exclusivas para ADMIN.
   let isAdmin = false;
   try {
     const userRaw = sessionStorage.getItem("user");

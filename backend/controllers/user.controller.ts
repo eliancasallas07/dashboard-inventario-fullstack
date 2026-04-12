@@ -2,7 +2,7 @@ import type { Request, Response, NextFunction } from "express";
 import { User } from "../models/user.model";
 import bcrypt from "bcrypt";
 
-/*Funcion para listar los usuarios*/
+// Lista usuarios activos sin exponer el campo password.
 export const getUsers = async (
   _req: Request,
   res: Response,
@@ -16,7 +16,7 @@ export const getUsers = async (
   }
 };
 
-/*Funcion para  buscar usuario por id*/
+// Busca un usuario por id validando que no este inactivo.
 export const getUserById = async (
   req: Request,
   res: Response,
@@ -34,7 +34,7 @@ export const getUserById = async (
   }
 };
 
-/*Funcion para crear usuario*/
+// Crea un usuario nuevo con hash de password y rol por defecto USER.
 export const createUser = async (
   req: Request,
   res: Response,
@@ -72,7 +72,7 @@ export const createUser = async (
   }
 };
 
-/*Funcion para actualizar usuario*/
+// Actualiza un usuario y rehace el hash si llega un nuevo password.
 export const updateUser = async (
   req: Request,
   res: Response,
@@ -101,7 +101,7 @@ export const updateUser = async (
   }
 };
 
-/*Funcion para eliminar usuario*/
+// Elimina logicamente un usuario marcandolo como inactivo.
 export const deleteUser = async (
   req: Request,
   res: Response,

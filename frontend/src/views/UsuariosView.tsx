@@ -44,28 +44,33 @@ const initialForm: UserForm = {
 };
 
 const UsuariosView: React.FC = () => {
+  // Estado principal del listado de usuarios.
   const [users, setUsers] = useState<User[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [successMsg, setSuccessMsg] = useState("");
 
+  // Estado del modal de creacion.
   const [openCreate, setOpenCreate] = useState(false);
   const [createForm, setCreateForm] = useState<UserForm>(initialForm);
   const [createError, setCreateError] = useState("");
   const [submittingCreate, setSubmittingCreate] = useState(false);
 
+  // Estado del modal de edicion.
   const [openEdit, setOpenEdit] = useState(false);
   const [editingUserId, setEditingUserId] = useState("");
   const [editForm, setEditForm] = useState<UserForm>(initialForm);
   const [editError, setEditError] = useState("");
   const [submittingEdit, setSubmittingEdit] = useState(false);
 
+  // Estado del modal de eliminacion.
   const [openDelete, setOpenDelete] = useState(false);
   const [deletingUserId, setDeletingUserId] = useState("");
   const [deletingUserName, setDeletingUserName] = useState("");
   const [deleteError, setDeleteError] = useState("");
   const [submittingDelete, setSubmittingDelete] = useState(false);
 
+  // Carga usuarios activos desde el backend con token de sesion.
   const fetchUsers = useCallback(async () => {
     try {
       setLoading(true);
@@ -86,6 +91,7 @@ const UsuariosView: React.FC = () => {
     fetchUsers();
   }, [fetchUsers]);
 
+  // Reutiliza la actualizacion de inputs para crear y editar.
   const handleInput =
     (mode: "create" | "edit", field: keyof UserForm) =>
     (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -111,6 +117,7 @@ const UsuariosView: React.FC = () => {
     return "";
   };
 
+  // Flujo de creacion de usuario y recarga de tabla.
   const handleCreateUser = async () => {
     setCreateError("");
     setSuccessMsg("");
@@ -163,6 +170,7 @@ const UsuariosView: React.FC = () => {
     setOpenEdit(true);
   };
 
+  // Flujo de edicion con password opcional.
   const handleEditUser = async () => {
     setEditError("");
     setSuccessMsg("");
@@ -217,6 +225,7 @@ const UsuariosView: React.FC = () => {
     setOpenDelete(true);
   };
 
+  // Flujo de eliminacion logica y refresco de listado.
   const handleDeleteUser = async () => {
     setDeleteError("");
     setSuccessMsg("");

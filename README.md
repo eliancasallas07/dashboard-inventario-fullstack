@@ -177,7 +177,57 @@ dashboard-inventario-fullstack/
 - MongoDB local o en contenedor
 - Git
 
-### Pasos de Instalación
+### ⚡ Inicio Rápido 
+
+1. Clona el repositorio:
+  ```bash
+  git clone https://github.com/eliancasallas07/dashboard-inventario-fullstack.git
+  cd dashboard-inventario-fullstack
+  ```
+
+2. Instala dependencias:
+  - Backend:
+    ```bash
+    cd backend
+    npm install
+    ```
+  - Frontend:
+    ```bash
+    cd ../frontend
+    npm install
+    ```
+
+3. Crea y configura el archivo de entorno del backend:
+  - Copia `backend/.env.example` a `backend/.env`
+  - Ejemplo básico:
+    ```env
+    PORT=4000
+    MONGO_URI=mongodb://localhost:27017/inventario
+    JWT_SECRET=super_secret_key
+    ```
+
+4. Levanta MongoDB (si usas Docker):
+  ```bash
+  docker run -d -p 27017:27017 --name mongo-inventario mongo
+  ```
+
+5. Ejecuta el backend:
+  ```bash
+  cd backend
+  npm run dev
+  ```
+
+6. Ejecuta el frontend:
+  ```bash
+  cd ../frontend
+  npm start
+  ```
+
+7. Abre la app y verifica:
+  - Frontend: `http://localhost:3001`
+  - Backend API: `http://localhost:4000`
+
+### 🧭 Pasos de Instalación Detallados
 
 1. Clona el repositorio:
   ```bash
@@ -220,6 +270,30 @@ dashboard-inventario-fullstack/
 7. URLs de desarrollo:
   - Frontend: `http://localhost:3001`
   - Backend API: `http://localhost:4000`
+
+### 🔑 Credenciales Demo
+
+- ADMIN
+  - Email: `admin@demo.com`
+  - Password: `admin123`
+- USER
+  - Email: `user@demo.com`
+  - Password: `user123`
+
+### 🛟 Solución de Problemas Comunes
+
+- `Error de conexión a MongoDB`
+  - Verifica que Mongo esté activo en `mongodb://localhost:27017`
+  - Si usas Docker, revisa: `docker ps`
+- `El frontend no abre`
+  - Verifica que esté libre el puerto `3001`
+  - Vuelve a correr `npm start` dentro de `frontend`
+- `El backend no responde`
+  - Verifica que esté corriendo en `http://localhost:4000`
+  - Revisa variables de entorno en `backend/.env`
+- `Sesiones ADMIN/USER se mezclan`
+  - El proyecto usa `sessionStorage`, cada pestaña mantiene su propia sesión
+  - Para pruebas limpias, cierra sesión y vuelve a entrar en cada pestaña
 
 
 

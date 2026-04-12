@@ -13,6 +13,7 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 4000;
 
+// Middlewares base de la API.
 app.use(cors());
 app.use(express.json());
 
@@ -29,6 +30,7 @@ app.get('/', (_req, res) => {
 
 app.use(errorHandler);
 
+// Inicializa la conexion a base de datos antes de aceptar trafico.
 connectDB();
 
 app.listen(PORT, () => {

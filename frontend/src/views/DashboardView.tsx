@@ -30,6 +30,7 @@ const DashboardView: React.FC = () => {
   const [products, setProducts] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
+  // Carga productos para alimentar KPIs, graficos y tabla de actividad.
   useEffect(() => {
     const fetchProducts = async () => {
       try {
@@ -45,7 +46,7 @@ const DashboardView: React.FC = () => {
     fetchProducts();
   }, []);
 
-  // KPIs
+  // KPIs principales del dashboard.
   const totalProductos = products.length;
   const valorInventario = products.reduce((acc, p) => acc + (p.price || 0), 0);
   const categoriaLider = (() => {
@@ -56,7 +57,7 @@ const DashboardView: React.FC = () => {
     return Object.entries(counts).sort((a, b) => b[1] - a[1])[0]?.[0] || "-";
   })();
 
-  // Datos para el gráfico de categorías
+  // Distribucion por categoria para el grafico circular.
   const categoriasData = Object.entries(
     products.reduce((acc: Record<string, number>, p) => {
       acc[p.category] = (acc[p.category] || 0) + 1;
@@ -73,7 +74,7 @@ const DashboardView: React.FC = () => {
     "#FF6699",
   ];
 
-  // 5 productos creados
+  // Ultimos productos creados para la tabla de actividad.
 
   const ultimosProductos = [...products]
     .sort(

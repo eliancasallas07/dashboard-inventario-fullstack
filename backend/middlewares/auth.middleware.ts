@@ -8,6 +8,7 @@ export interface AuthRequest extends Request {
 }
 
 export const authenticate = (req: AuthRequest, res: Response, next: NextFunction) => {
+  // Extrae y valida el token Bearer del encabezado Authorization.
   const authHeader = req.headers.authorization;
   if (!authHeader || !authHeader.startsWith("Bearer ")) {
     return res.status(401).json({ message: "Token no proporcionado" });
@@ -17,6 +18,7 @@ export const authenticate = (req: AuthRequest, res: Response, next: NextFunction
     return res.status(401).json({ message: "Token no proporcionado" });
   }
   try {
+    // Verifica firma y expiracion del JWT para adjuntar el usuario a la request.
     const decoded = jwt.verify(token, JWT_SECRET) as unknown as { userId: string; role: string };
     req.user = decoded;
     next();
@@ -27,6 +29,7 @@ export const authenticate = (req: AuthRequest, res: Response, next: NextFunction
 
 export const authorize = (roles: string[]) => {
   return (req: AuthRequest, res: Response, next: NextFunction) => {
+    // Permite pasar solo si el rol del usuario autenticado esta dentro de los roles requeridos.
     if (!req.user || !roles.includes(req.user.role)) {
       return res.status(403).json({ message: "No autorizado" });
     }

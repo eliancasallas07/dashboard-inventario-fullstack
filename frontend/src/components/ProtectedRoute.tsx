@@ -6,6 +6,7 @@ interface Props {
   requiredRole?: "ADMIN" | "USER";
 }
 
+// Valida sesion y, opcionalmente, rol requerido antes de renderizar la vista.
 const ProtectedRoute: React.FC<Props> = ({ children, requiredRole }) => {
   const token = sessionStorage.getItem("token");
 
@@ -26,6 +27,7 @@ const ProtectedRoute: React.FC<Props> = ({ children, requiredRole }) => {
     return <Navigate to="/login" replace />;
   }
 
+  // Si la ruta exige rol, redirige al dashboard cuando no coincide.
   if (requiredRole && user.role !== requiredRole) {
     return <Navigate to="/dashboard" replace />;
   }

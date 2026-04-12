@@ -17,6 +17,7 @@ const LoginView: React.FC = () => {
   } = useForm<LoginFormInputs>();
   const navigate = useNavigate();
 
+  // Autentica al usuario y guarda la sesion solo para esta pestaña.
   const onSubmit = async (data: LoginFormInputs) => {
     try {
       const result = await login(data.email, data.password);

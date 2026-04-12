@@ -4,6 +4,7 @@ const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/dashbo
 
 export const connectDB = async () => {
   try {
+    // Abre la conexion principal de Mongoose para toda la aplicacion.
     await mongoose.connect(MONGODB_URI);
     console.log('Conectado a MongoDB');
   } catch (error) {
