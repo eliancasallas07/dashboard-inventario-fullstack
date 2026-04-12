@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import Layout from "../components/Layout";
-import { Card, CardContent, Typography } from "@mui/material";
+import { Card, CardContent, Typography, useMediaQuery, useTheme } from "@mui/material";
 import Grid from "@mui/material/Grid";
 import { getProducts } from "../api/productApi";
 import {
@@ -15,6 +15,7 @@ import {
   XAxis,
   YAxis,
   CartesianGrid,
+  LabelList,
 } from "recharts";
 import {
   Table,
@@ -27,8 +28,21 @@ import {
 } from "@mui/material";
 
 const DashboardView: React.FC = () => {
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
   const [products, setProducts] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+
+  const formatCompactPrice = (value: number) => {
+    return new Intl.NumberFormat("es-CO", {
+      notation: "compact",
+      compactDisplay: "short",
+      maximumFractionDigits: 1,
+    }).format(value);
+  };
+
+  const shortenName = (name: string, max = 22) =>
+    name.length > max ? `${name.slice(0, max)}...` : name;
 
   // Carga productos para alimentar KPIs, graficos y tabla de actividad.
   useEffect(() => {
@@ -88,7 +102,8 @@ const DashboardView: React.FC = () => {
     .sort((a, b) => (b.price || 0) - (a.price || 0))
     .slice(0, 5)
     .map((p) => ({
-      name: p.title,
+      fullName: p.title,
+      shortName: shortenName(p.title),
       price: p.price,
     }));
 
@@ -131,17 +146,17 @@ const DashboardView: React.FC = () => {
       <Typography variant="h6" sx={{ mt: 4, mb: 2 }}>
         Distribución de productos por categoría
       </Typography>
-      <ResponsiveContainer width="100%" height={300}>
-        <PieChart>
+      <ResponsiveContainer width="100%" height={isMobile ? 320 : 320}>
+        <PieChart margin={{ top: isMobile ? 50 : 40, right: isMobile ? 30 : 20, bottom: isMobile ? 130 : 50, left: isMobile ? 30 : 20 }}>
           <Pie
             data={categoriasData}
             dataKey="value"
             nameKey="name"
             cx="50%"
-            cy="50%"
-            outerRadius={100}
+            cy={isMobile ? "35%" : "50%"}
+            outerRadius={isMobile ? 45 : 65}
             fill="#8884d8"
-            label
+            label={false}
           >
             {categoriasData.map((entry, index) => (
               <Cell
@@ -160,13 +175,44 @@ const DashboardView: React.FC = () => {
         Top 5 productos más caros
       </Typography>
       <ResponsiveContainer width="100%" height={300}>
-        <BarChart data={topProductosCaros}>
+        <BarChart
+          data={topProductosCaros}
+          margin={{ top: 20, right: 16, left: 8, bottom: 10 }}
+        >
           <CartesianGrid strokeDasharray="3 3" />
-          <XAxis dataKey="name" />
-          <YAxis />
-          <Tooltip />
+          <XAxis
+            dataKey="shortName"
+            tick={false}
+            axisLine={false}
+            tickLine={false}
+            height={10}
+          />
+          <YAxis tickFormatter={(value) => formatCompactPrice(Number(value))} />
+          <Tooltip
+            labelFormatter={(_label, payload) => {
+              const item = payload?.[0]?.payload as { fullName?: string } | undefined;
+              return item?.fullName || "Producto";
+            }}
+            formatter={(value) => [`$${Number(value).toLocaleString("es-CO")}`, "Precio"]}
+          />
           <Legend />
-          <Bar dataKey="price" fill="#8884d8" name="Precio" />
+          <Bar dataKey="price" fill="#8884d8" name="Precio">
+            {!isMobile && (
+              <LabelList
+                dataKey="shortName"
+                position="insideBottom"
+                fill="#ffffff"
+                fontSize={11}
+              />
+            )}
+            <LabelList
+              dataKey="price"
+              position="insideTop"
+              fill="#ffffff"
+              fontSize={12}
+              formatter={(value) => `$${formatCompactPrice(Number(value || 0))}`}
+            />
+          </Bar>
         </BarChart>
       </ResponsiveContainer>
 

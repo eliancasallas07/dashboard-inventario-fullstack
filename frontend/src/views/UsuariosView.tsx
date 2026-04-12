@@ -314,12 +314,31 @@ const UsuariosView: React.FC = () => {
                   <TableCell>{u.email}</TableCell>
                   <TableCell>{u.role}</TableCell>
                   <TableCell>
-                    <Button size="small" onClick={() => openEditModal(u)}>
-                      Editar
-                    </Button>
-                    <Button size="small" color="error" onClick={() => openDeleteModal(u)}>
-                      Eliminar
-                    </Button>
+                    <Box
+                      sx={{
+                        display: "flex",
+                        flexDirection: { xs: "column", sm: "row" },
+                        gap: 1,
+                        minWidth: { sm: 170 },
+                      }}
+                    >
+                      <Button
+                        size="small"
+                        variant="contained"
+                        color="primary"
+                        onClick={() => openEditModal(u)}
+                      >
+                        Editar
+                      </Button>
+                      <Button
+                        size="small"
+                        variant="contained"
+                        color="error"
+                        onClick={() => openDeleteModal(u)}
+                      >
+                        Eliminar
+                      </Button>
+                    </Box>
                   </TableCell>
                 </TableRow>
               ))

@@ -34,6 +34,33 @@ Aplicación fullstack para la gestión de inventario y usuarios en una tienda, d
 
 ---
 
+## ✅ Estado Actual y Checklist de Entrega
+
+### Backend (Node.js + TypeScript + Express + MongoDB)
+- ✅ CRUD de productos (paginación, búsqueda y filtros)
+- ✅ CRUD de usuarios (con filtro por estado)
+- ✅ CRUD de categorías (módulo disponible)
+- ✅ Conexión y configuración de MongoDB
+- ✅ Autenticación y autorización (registro/login, JWT, middleware, roles)
+- ✅ Validaciones y manejo centralizado de errores
+- ✅ Documentación (README, payloads de ejemplo y colección de Postman)
+
+### Frontend (React + MUI)
+- ✅ Dashboard gerencial con KPIs, gráficos y actividad reciente
+- ✅ Listado de productos con paginación, filtros y acciones
+- ✅ Gestión de productos (crear, editar, eliminar)
+- ✅ Gestión de usuarios (solo ADMIN)
+- ✅ Autenticación (login, protección de rutas, logout)
+- ✅ Validaciones visuales y feedback de carga/errores
+- ✅ Diseño responsive y branding visual (header, menú, login, favicon)
+
+### Estado del Proyecto
+- Backend: funcional para entorno de desarrollo
+- Frontend: funcional para entorno de desarrollo
+- Pendientes de mejora: pruebas automatizadas, reportes avanzados y CI/CD
+
+---
+
 ## 🔧 Stack Técnico
 
 | Tecnología      | Versión/Recomendado | Propósito                        |
@@ -166,7 +193,10 @@ dashboard-inventario-fullstack/
 3. Crea un entorno en Postman con la variable:
    - `base_url`: URL base de tu API (por ejemplo, `http://localhost:4000`)
 4. Selecciona el entorno antes de ejecutar las requests.
-5. Ejecuta las peticiones incluidas para probar los endpoints principales.
+5. Ejecuta primero `Auth > Login` y copia el `token` JWT de la respuesta.
+6. Crea una variable de entorno `token` y pega el valor JWT.
+7. En las requests protegidas, usa `Authorization: Bearer {{token}}`.
+8. Ejecuta las peticiones de productos, usuarios y categorías para validar los flujos principales.
 
 
 

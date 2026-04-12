@@ -414,20 +414,31 @@ const ProductosView: React.FC = () => {
                     {new Date(p.creationAt).toLocaleString()}
                   </TableCell>
                   <TableCell>
-                    <Button
-                      size="small"
-                      color="primary"
-                      onClick={() => openEditModal(p)}
+                    <Box
+                      sx={{
+                        display: "flex",
+                        flexDirection: { xs: "column", sm: "row" },
+                        gap: 1,
+                        minWidth: { sm: 170 },
+                      }}
                     >
-                      Editar
-                    </Button>
-                    <Button
-                      size="small"
-                      color="error"
-                      onClick={() => openDeleteModal(p)}
-                    >
-                      Eliminar
-                    </Button>
+                      <Button
+                        size="small"
+                        variant="contained"
+                        color="primary"
+                        onClick={() => openEditModal(p)}
+                      >
+                        Editar
+                      </Button>
+                      <Button
+                        size="small"
+                        variant="contained"
+                        color="error"
+                        onClick={() => openDeleteModal(p)}
+                      >
+                        Eliminar
+                      </Button>
+                    </Box>
                   </TableCell>
                 </TableRow>
               ))
