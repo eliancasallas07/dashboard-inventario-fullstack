@@ -33,7 +33,7 @@ const DashboardView: React.FC = () => {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const token = localStorage.getItem("token") || "";
+        const token = sessionStorage.getItem("token") || "";
         const data = await getProducts(token);
         setProducts(data.products || data);
       } catch (error) {

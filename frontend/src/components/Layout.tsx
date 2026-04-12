@@ -19,13 +19,19 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const navigate = useNavigate();
 
   const handleLogout = () => {
-    localStorage.removeItem("user");
+    sessionStorage.removeItem("token");
+    sessionStorage.removeItem("user");
     navigate("/login");
   };
 
-  const userRaw = localStorage.getItem("user");
-  const user = userRaw ? JSON.parse(userRaw) : null;
-  const isAdmin = user?.role === "ADMIN";
+  let isAdmin = false;
+  try {
+    const userRaw = sessionStorage.getItem("user");
+    const user = userRaw ? JSON.parse(userRaw) : null;
+    isAdmin = user?.role === "ADMIN";
+  } catch {
+    isAdmin = false;
+  }
 
   return (
     <Box sx={{ display: "flex" }}>

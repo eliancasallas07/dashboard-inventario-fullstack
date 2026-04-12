@@ -71,7 +71,7 @@ const UsuariosView: React.FC = () => {
       setLoading(true);
       setError("");
 
-      const token = localStorage.getItem("token") || "";
+      const token = sessionStorage.getItem("token") || "";
       const data = await getUsers(token);
       setUsers(data || []);
     } catch (err: any) {
@@ -124,7 +124,7 @@ const UsuariosView: React.FC = () => {
     try {
       setSubmittingCreate(true);
 
-      const token = localStorage.getItem("token") || "";
+      const token = sessionStorage.getItem("token") || "";
       await createUser(
         {
           name: createForm.name.trim(),
@@ -181,7 +181,7 @@ const UsuariosView: React.FC = () => {
     try {
       setSubmittingEdit(true);
 
-      const token = localStorage.getItem("token") || "";
+      const token = sessionStorage.getItem("token") || "";
       await updateUser(
         editingUserId,
         {
@@ -229,7 +229,7 @@ const UsuariosView: React.FC = () => {
     try {
       setSubmittingDelete(true);
 
-      const token = localStorage.getItem("token") || "";
+      const token = sessionStorage.getItem("token") || "";
       await deleteUser(deletingUserId, token);
 
       setOpenDelete(false);

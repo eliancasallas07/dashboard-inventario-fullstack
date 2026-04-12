@@ -93,7 +93,7 @@ const ProductosView: React.FC = () => {
       setLoading(true);
       setError("");
 
-      const token = localStorage.getItem("token") || "";
+      const token = sessionStorage.getItem("token") || "";
       const data = await getProductsPaginated({
         offset: page * rowsPerPage,
         limit: rowsPerPage,
@@ -182,7 +182,7 @@ const ProductosView: React.FC = () => {
     try {
       setSubmittingCreate(true);
 
-      const token = localStorage.getItem("token") || "";
+      const token = sessionStorage.getItem("token") || "";
       await createProduct(mapFormToPayload(createForm), token);
 
       setOpenCreate(false);
@@ -235,7 +235,7 @@ const ProductosView: React.FC = () => {
     try {
       setSubmittingEdit(true);
 
-      const token = localStorage.getItem("token") || "";
+      const token = sessionStorage.getItem("token") || "";
       await updateProduct(editingProductId, mapFormToPayload(editForm), token);
 
       setOpenEdit(false);
@@ -274,7 +274,7 @@ const ProductosView: React.FC = () => {
     try {
       setSubmittingDelete(true);
 
-      const token = localStorage.getItem("token") || "";
+      const token = sessionStorage.getItem("token") || "";
       await deleteProduct(deletingProductId, token);
 
       setOpenDelete(false);

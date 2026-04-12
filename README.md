@@ -151,7 +151,7 @@ dashboard-inventario-fullstack/
 ```json
 {
   "name": "Nuevo Usuario",
-  "email": "nuevo@demo.com",
+  "email": "user@demo.com",
   "password": "user123",
   "role": "USER"
 }
@@ -180,42 +180,48 @@ dashboard-inventario-fullstack/
 ### Pasos de Instalación
 
 1. Clona el repositorio:
-   ```bash
-   git clone https://github.com/eliancasallas07/dashboard-inventario-fullstack.git
-   cd dashboard-inventario-fullstack
-   ```
+  ```bash
+  git clone https://github.com/eliancasallas07/dashboard-inventario-fullstack.git
+  cd dashboard-inventario-fullstack
+  ```
 
 2. Configura variables de entorno:
-   - Copia `.env.example` a `.env` en backend y ajusta los valores.
+  - Copia `.env.example` a `.env` dentro de `backend` y ajusta los valores.
 
 3. Instala dependencias:
-   - Backend:
-     ```bash
-     cd backend
-     npm install
-     ```
-   - Frontend:
-     ```bash
-     cd ../frontend
-     npm install
-     ```
+  - Backend:
+    ```bash
+    cd backend
+    npm install
+    ```
+  - Frontend:
+    ```bash
+    cd ../frontend
+    npm install
+    ```
 
-4. Levanta MongoDB (local o Docker):
-   ```bash
-   docker run -d -p 27017:27017 --name mongo-inventario mongo
-   ```
+4. Levanta MongoDB (local con Docker):
+  ```bash
+  docker run -d -p 27017:27017 --name mongo-inventario mongo
+  ```
 
-5. Ejecuta el backend:
-   ```bash
-   cd backend
-   npm run dev
-   ```
+5. Ejecuta el backend (API en `http://localhost:4000`):
+  ```bash
+  cd backend
+  npm run dev
+  ```
 
-6. Ejecuta el frontend:
-   ```bash
-   cd ../frontend
-   npm start
-   ```
+6. Ejecuta el frontend (app en `http://localhost:3001`):
+  ```bash
+  cd ../frontend
+  npm start
+  ```
+
+7. URLs de desarrollo:
+  - Frontend: `http://localhost:3001`
+  - Backend API: `http://localhost:4000`
+
+
 
 ---
 

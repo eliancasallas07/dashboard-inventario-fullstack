@@ -7,15 +7,26 @@ interface Props {
 }
 
 const ProtectedRoute: React.FC<Props> = ({ children, requiredRole }) => {
-  const token = localStorage.getItem("token");
-  const userRaw = localStorage.getItem("user");
-  const user = userRaw ? JSON.parse(userRaw) : null;
+  const token = sessionStorage.getItem("token");
+
+  const userRaw = sessionStorage.getItem("user");
+
+  let user: any = null;
+  try {
+    user = userRaw ? JSON.parse(userRaw) : null;
+  } catch {
+    user = null;
+  }
 
   if (!token) {
     return <Navigate to="/login" replace />;
   }
 
-  if (requiredRole && user?.role !== requiredRole) {
+  if (!user) {
+    return <Navigate to="/login" replace />;
+  }
+
+  if (requiredRole && user.role !== requiredRole) {
     return <Navigate to="/dashboard" replace />;
   }
 

@@ -20,8 +20,12 @@ const LoginView: React.FC = () => {
   const onSubmit = async (data: LoginFormInputs) => {
     try {
       const result = await login(data.email, data.password);
-      localStorage.setItem("token", result.token);
-      localStorage.setItem("user", JSON.stringify(result.user));
+
+      sessionStorage.removeItem("token");
+      sessionStorage.removeItem("user");
+      sessionStorage.setItem("token", result.token);
+      sessionStorage.setItem("user", JSON.stringify(result.user));
+
       navigate("/dashboard");
     } catch (error: any) {
       alert("Credenciales incorrectas");
