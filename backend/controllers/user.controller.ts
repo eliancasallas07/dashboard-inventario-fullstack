@@ -1,5 +1,6 @@
 import type { Request, Response, NextFunction } from "express";
 import { User } from "../models/user.model";
+import bcrypt from "bcrypt";
 
 /*Funcion para listar los usuarios*/
 export const getUsers = async (
@@ -41,16 +42,31 @@ export const createUser = async (
 ) => {
   try {
     const { name, email, password, role } = req.body;
+
     if (!name || !email || !password) {
       return res.status(400).json({ message: "Faltan campos obligatorios" });
     }
+
     const exists = await User.findOne({ email });
     if (exists) {
       return res.status(400).json({ message: "El correo ya está registrado" });
     }
-    const user = new User({ name, email, password, role });
+
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    const user = new User({
+      name,
+      email,
+      password: hashedPassword,
+      role: role || "USER",
+    });
+
     await user.save();
-    res.status(201).json(user);
+
+    const userResponse = user.toObject();
+    delete (userResponse as any).password;
+
+    res.status(201).json(userResponse);
   } catch (error) {
     next(error);
   }
@@ -64,14 +80,21 @@ export const updateUser = async (
 ) => {
   try {
     const { id } = req.params;
-    const updates = req.body;
+    const updates = { ...req.body };
+
+    if (updates.password) {
+      updates.password = await bcrypt.hash(updates.password, 10);
+    }
+
     const user = await User.findByIdAndUpdate(id, updates, {
       new: true,
       runValidators: true,
     }).select("-password");
+
     if (!user) {
       return res.status(404).json({ message: "Usuario no encontrado" });
     }
+
     res.json(user);
   } catch (error) {
     next(error);
@@ -86,14 +109,17 @@ export const deleteUser = async (
 ) => {
   try {
     const { id } = req.params;
+
     const user = await User.findByIdAndUpdate(
       id,
       { status: "inactive" },
       { new: true },
-    );
+    ).select("-password");
+
     if (!user) {
       return res.status(404).json({ message: "Usuario no encontrado" });
     }
+
     res.json({ message: "Usuario eliminado (inactivado)", user });
   } catch (error) {
     next(error);
