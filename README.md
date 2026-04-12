@@ -164,7 +164,7 @@ dashboard-inventario-fullstack/
 1. Abre Postman y ve a "Importar".
 2. Selecciona el archivo ubicado en `postman/dashboard-inventario-api.postman_collection.json`.
 3. Crea un entorno en Postman con la variable:
-   - `base_url`: URL base de tu API (por ejemplo, `http://localhost:3000`)
+   - `base_url`: URL base de tu API (por ejemplo, `http://localhost:4000`)
 4. Selecciona el entorno antes de ejecutar las requests.
 5. Ejecuta las peticiones incluidas para probar los endpoints principales.
 
